@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b18">
+<title>A Little Universe for Louts</title>
+<style>
+:root{--bg:#090b18;--violet:#a78bfa;--gold:#f4d58d;--muted:#b8b5ca;--glass:rgba(255,255,255,.065)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#242044 0%,#101326 38%,var(--bg) 78%);color:#f7f4ff;font-family:Georgia,"Times New Roman",serif;min-height:100vh;overflow-x:hidden}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.45;animation:twinkle 3s infinite ease-in-out}
+@keyframes twinkle{50%{opacity:1;transform:scale(1.8)}}
+main{width:min(900px,92%);margin:auto}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 15px;position:relative}
+.moon{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#fff7dc,#d8c9ff 65%,#9b8ec7);box-shadow:0 0 35px #d8c9ff88,0 0 100px #a78bfa55;margin-bottom:35px;position:relative;animation:float 5s ease-in-out infinite}
+.moon:after{content:"";position:absolute;width:78px;height:78px;border-radius:50%;background:#17152c;top:-8px;left:22px}
+@keyframes float{50%{transform:translateY(-12px)}}
+.eyebrow{letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font:11px Arial,sans-serif}
+h1{font-size:clamp(2.7rem,8vw,5.7rem);font-weight:400;line-height:1.05;margin:18px 0 15px}
+h1 span{color:#d6c6ff;font-style:italic}
+.subtitle{color:var(--muted);font:15px/1.8 Arial,sans-serif;max-width:520px;margin:0 auto 30px}
+button{border:1px solid #c9b7ff88;background:linear-gradient(120deg,#8b75c9,#55477e);color:white;border-radius:999px;padding:15px 27px;font:13px Arial,sans-serif;letter-spacing:.08em;cursor:pointer;box-shadow:0 8px 30px #8b75c933;transition:.25s}
+button:hover{transform:translateY(-3px);box-shadow:0 12px 38px #a78bfa66}
+.hint{margin-top:17px;color:#88859f;font:11px Arial,sans-serif;letter-spacing:.12em}
+section{padding:85px 0;text-align:center}
+.section-label{color:var(--gold);font:11px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase}
+h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:400;margin:14px 0 18px}
+.lead{color:var(--muted);font:14px/1.9 Arial,sans-serif;max-width:600px;margin:0 auto}
+.message-card{margin:35px auto 0;max-width:680px;padding:clamp(25px,6vw,48px);background:var(--glass);border:1px solid #c9b7ff35;border-radius:22px;backdrop-filter:blur(12px);box-shadow:0 20px 80px #0005;text-align:left}
+.message-card p{font-size:clamp(1.05rem,2.5vw,1.3rem);line-height:1.9;color:#e9e4f8}
+.signature{color:var(--gold);font-style:italic;text-align:right}
+.reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-top:38px;text-align:left}
+.reason{padding:23px;border-radius:17px;background:var(--glass);border:1px solid #c9b7ff2b;min-height:145px;transition:.25s}
+.reason:hover{transform:translateY(-5px);border-color:#c9b7ff88}
+.reason .symbol{font-size:22px}
+.reason h3{font-size:19px;font-weight:400;margin:13px 0 8px;color:#e5d9ff}
+.reason p{font:13px/1.7 Arial,sans-serif;color:var(--muted);margin:0}
+.surprise-box{max-width:620px;margin:35px auto 0;padding:35px 25px;border:1px dashed #c9b7ff66;border-radius:22px;background:#17162b99}
+#surpriseText{display:none;color:#f1e9ff;font-size:clamp(1.15rem,3vw,1.5rem);line-height:1.8;margin-top:24px}
+footer{padding:35px 15px 55px;text-align:center;color:#77748f;font:11px Arial,sans-serif;letter-spacing:.12em}
+.hidden{display:none}
+.reveal{animation:appear .8s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+#messageSection{display:none}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<main>
+  <header class="hero">
+    <div class="moon" aria-hidden="true"></div>
+    <div class="eyebrow">A little something, just for you</div>
+    <h1>For <span>Louts</span></h1>
+    <p class="subtitle">Some people make ordinary days feel a little brighter. This tiny corner of the universe is here to remind you that you're one of them.</p>
+    <button id="openBtn">ENTER YOUR LITTLE UNIVERSE ✦</button>
+    <div class="hint">MADE WITH APPRECIATION · JUST FOR YOU</div>
+  </header>
+
+  <div id="messageSection">
+    <section>
+      <div class="section-label">A message from the heart</div>
+      <h2>Dear Louts,</h2>
+      <p class="lead">There are friendships that make life feel lighter. Yours is one of those.</p>
+      <div class="message-card reveal">
+        <p>The first thing I want you to know is how grateful I am to have someone as charming, beautiful, and truly wonderful as you in my life.</p>
+        <p>Thank you for being the person who stood beside me through the difficult moments and celebrated with me during the good ones. Your presence has made more of a difference than words could ever explain.</p>
+        <p>I wish you nothing but happiness. I pray that God blesses you, guides your steps, and makes every beautiful dream in your heart come true.</p>
+        <p>I hope 2027 brings you countless reasons to smile, unforgettable memories, endless opportunities, and all the happiness you deserve.</p>
+        <p><strong>And most importantly...</strong><br><strong>Stay with me in 2027.</strong></p>
+        <p>Because some people make life a little more beautiful just by being part of it, and I'm grateful that you're one of them.</p>
+        <p class="signature">With appreciation, always ✨</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">The little things that make you, you</div>
+      <h2>Why you're an amazing friend</h2>
+      <p class="lead">It's not just one big thing. It's all the little things that add up.</p>
+      <div class="reasons">
+        <article class="reason"><div class="symbol">🌙</div><h3>Your presence</h3><p>You have a way of making people feel less alone just by being there.</p></article>
+        <article class="reason"><div class="symbol">☀️</div><h3>Your energy</h3><p>You can bring a little light into even the most ordinary day.</p></article>
+        <article class="reason"><div class="symbol">🫶</div><h3>Your kindness</h3><p>You remind people that small acts of care can mean a lot.</p></article>
+        <article class="reason"><div class="symbol">😂</div><h3>The laughter</h3><p>Some memories are unforgettable simply because we laughed so much.</p></article>
+        <article class="reason"><div class="symbol">⭐</div><h3>Being yourself</h3><p>You don't need to be anyone else to be an important person in someone's life.</p></article>
+        <article class="reason"><div class="symbol">🔐</div><h3>The trust</h3><p>A real friend is someone you can be yourself around—and that matters.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">One last thing</div>
+      <h2>A tiny secret ✦</h2>
+      <p class="lead">There's one more little note hidden here. Tap below when you're ready.</p>
+      <div class="surprise-box">
+        <button id="surpriseBtn">REVEAL THE FINAL SURPRISE 🎁</button>
+        <div id="surpriseText">If you ever forget how much you matter, come back to this little universe. Somewhere out there, someone is really glad you're their friend. Keep being wonderfully you, Louts. 💜</div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>UNDER THE SAME SKY · A FRIENDSHIP NOTE FOR LOUTS</footer>
+<script>
+const stars=document.getElementById('stars');
+for(let i=0;i<105;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*4)+'s';s.style.opacity=(.2+Math.random()*.65);stars.appendChild(s)}
+document.getElementById('openBtn').addEventListener('click',()=>{
+ const section=document.getElementById('messageSection');
+ section.style.display='block';
+ document.getElementById('openBtn').textContent='YOUR UNIVERSE IS OPEN ✦';
+ document.getElementById('openBtn').disabled=true;
+ section.classList.add('reveal');
+ setTimeout(()=>section.scrollIntoView({behavior:'smooth'}),100);
+});
+document.getElementById('surpriseBtn').addEventListener('click',()=>{
+ const msg=document.getElementById('surpriseText');
+ msg.style.display='block';msg.classList.add('reveal');
+ document.getElementById('surpriseBtn').textContent='A LITTLE REMINDER TO KEEP ✨';
+ document.getElementById('surpriseBtn').disabled=true;
+});
+</script>
+</body>
+</html>
